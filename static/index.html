@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NoboWear · Business Law Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Mobile backdrop -->
+    <div class="backdrop" id="backdrop"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="logo">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path fill="currentColor" d="M12 2C7 6 5 9 5 13a7 7 0 0 0 14 0c0-4-2-7-7-11Zm0 17a5 5 0 0 1-5-5c0-1.2.3-2.3.9-3.4C9.3 12 11 13 12 15c0-2.3 1.2-4.4 3.2-6C16.6 10.6 17 12.2 17 14a5 5 0 0 1-5 5Z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>NoboWear<span>LTD.</span></h1>
+          <p>Business Law Assistant</p>
+        </div>
+        <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7 4.3 4.3l6.3 6.3 6.3-6.3z"/></svg>
+        </button>
+      </div>
+
+      <button class="new-chat" id="newChatBtn">
+        <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M11 11V5h2v6h6v2h-6v6h-2v-6H5v-2z"/></svg>
+        New chat
+      </button>
+
+      <div class="sidebar-section recents">
+        <h2>Recent chats</h2>
+        <div class="recent-list" id="recentList">
+          <p class="empty-recents">No conversations yet. Ask a question to get started.</p>
+        </div>
+      </div>
+
+      <div class="sidebar-section areas-section">
+        <h2>Legal areas covered</h2>
+        <ul class="areas">
+          <li><span class="dot c1"></span> Contract Act 1872</li>
+          <li><span class="dot c2"></span> Sale of Goods Act 1930</li>
+          <li><span class="dot c3"></span> Negotiable Instruments Act 1881</li>
+          <li><span class="dot c4"></span> Companies Act 1994</li>
+          <li><span class="dot c5"></span> Partnership Act 1932</li>
+          <li><span class="dot c6"></span> Consumer &amp; Licensing</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <span class="status-badge" id="statusBadge"><span class="status-dot"></span> online</span>
+      </div>
+    </aside>
+
+    <!-- Chat -->
+    <main class="chat">
+      <header class="chat-header">
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M3 6h18v2H3V6Zm0 5h18v2H3v-2Zm0 5h18v2H3v-2Z"/></svg>
+        </button>
+        <div class="header-titles">
+          <h2>Bangladesh Business Law — Q&amp;A</h2>
+          <p class="tagline">Good Business · Strong Laws · Better Bangladesh</p>
+        </div>
+        <div class="disclaimer">Educational info · not legal advice</div>
+      </header>
+
+      <div class="messages" id="messages"></div>
+
+      <div class="composer-wrap">
+        <form class="composer" id="composer">
+          <textarea id="input" rows="1" placeholder="Ask about contracts, company registration, cheques, sales, partnerships…" autocomplete="off"></textarea>
+          <button type="submit" id="sendBtn" aria-label="Send">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6 3.4 10l11 2-11 2z"/></svg>
+          </button>
+        </form>
+        <p class="composer-hint">NoboWear Assistant can make mistakes — verify important legal details.</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Suggestion chips shown on the open chat page (empty state) -->
+  <template id="suggestionTemplate">
+    <div class="suggestion-chips">
+      <button>How do I register a private limited company in Bangladesh, and what documents do I need?</button>
+      <button>What makes a contract legally valid?</button>
+      <button>What happens if a customer's cheque bounces?</button>
+      <button>Who bears the loss if goods are damaged during delivery?</button>
+      <button>Tell me about NoboWear Ltd.</button>
+      <button>What laws does NoboWear use, and how?</button>
+    </div>
+  </template>
+
+  <script src="/script.js"></script>
+</body>
+</html>
