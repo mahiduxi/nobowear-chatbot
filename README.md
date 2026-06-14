@@ -98,17 +98,49 @@ the **×** to delete a chat.
 
 ```
 nobowear-law-chatbot/
-├── app.py              # Local web server + retrieval engine + optional LLM
+├── engine.py           # Shared answering engine (retrieval + intent + web + LLM)
 ├── knowledge_base.py   # All legal content (the chatbot's "brain")
-├── README.md
-└── static/
-    ├── index.html      # Chat UI (NoboWear brand)
-    ├── style.css
-    └── script.js       # Chat logic + markdown rendering
+├── app.py              # LOCAL dev server (serves public/ + /api routes)
+├── api/                # Vercel serverless functions (production)
+│   ├── chat.py         #   POST /api/chat
+│   └── info.py         #   GET  /api/info
+├── public/             # Static web UI (served at the site root)
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+├── vercel.json         # Vercel config
+├── requirements.txt    # (empty — standard library only)
+└── README.md
 ```
 
+`app.py` (local) and the `api/` functions (Vercel) both import the same
+`engine.py`, so there is a single source of truth.
+
 To **add or edit knowledge**, just edit the `KB` list in `knowledge_base.py`
-(each topic has a title, keywords and a markdown answer) and restart the server.
+(each topic has a title, keywords and a markdown answer) and restart / redeploy.
+
+---
+
+## ☁️ Deploy to Vercel
+
+This repo is ready for Vercel with **zero configuration**:
+
+1. Push the repo to GitHub.
+2. In Vercel, **Add New → Project** and import the GitHub repo.
+3. Leave Framework Preset as **Other** and click **Deploy**.
+
+Vercel serves `public/` as the static site and runs `api/chat.py` / `api/info.py`
+as Python serverless functions. The web UI is static, so it loads instantly; each
+question hits the `/api/chat` function.
+
+*(Optional)* To enable LLM-written answers in production, add an environment
+variable in **Vercel → Settings → Environment Variables**: `OPENAI_API_KEY` or
+`ANTHROPIC_API_KEY` (and optionally `LLM_MODEL`). To turn off live web search,
+set `WEB_SEARCH=0`.
+
+> Note: live web search runs inside the serverless function with an 8-second
+> timeout; if a search is slow or blocked, the bot falls back to its built-in
+> knowledge base — it always answers.
 
 ---
 
