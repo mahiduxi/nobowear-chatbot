@@ -6,6 +6,7 @@ const statusBadge = document.getElementById("statusBadge");
 const newChatBtn = document.getElementById("newChatBtn");
 const recentList = document.getElementById("recentList");
 const suggestionTemplate = document.getElementById("suggestionTemplate");
+const welcomeTemplate = document.getElementById("welcomeTemplate");
 const appEl = document.getElementById("app");
 const menuBtn = document.getElementById("menuBtn");
 const backdrop = document.getElementById("backdrop");
@@ -17,13 +18,6 @@ const USER_AVATAR = '<svg viewBox="0 0 24 24" width="15" height="15"><path fill=
 const STORE_KEY = "nobowear_chats_v1";
 // Show the "AI is working" animation for a realistic 1–3 seconds before answering.
 function thinkingDelay() { return 1000 + Math.floor(Math.random() * 2000); }
-
-const WELCOME_MD =
-  "👋 **Assalamu Alaikum & welcome!** I'm the **NoboWear Business Law Assistant**.\n\n" +
-  "Ask me a **specific** question about doing business in Bangladesh under the " +
-  "**Contract Act 1872**, **Sale of Goods Act 1930**, **Negotiable Instruments Act 1881**, " +
-  "**Companies Act 1994** or **Partnership Act 1932** — I'll answer just that, with the " +
-  "relevant section and documents.\n\nPick a question below to get started 👇";
 
 let chats = [];          // [{id, title, messages:[{role,content}], updatedAt}]
 let currentId = null;
@@ -46,6 +40,7 @@ function inline(s) {
   return s
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
     .replace(/(^|[^*])\*([^*]+?)\*/g, "$1<em>$2</em>")
+    .replace(/(^|[^\w])_([^_]+?)_(?!\w)/g, "$1<em>$2</em>")
     .replace(/`([^`]+?)`/g, "<code>$1</code>")
     .replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
 }
@@ -140,6 +135,13 @@ function streamMessage(role, content) {
   });
 }
 
+function showWelcome() {
+  const node = welcomeTemplate.content.cloneNode(true);
+  const holder = document.createElement("div");
+  holder.id = "welcomeHolder";
+  holder.appendChild(node);
+  messagesEl.appendChild(holder);
+}
 function showSuggestions() {
   const node = suggestionTemplate.content.cloneNode(true);
   const holder = document.createElement("div");
@@ -147,12 +149,17 @@ function showSuggestions() {
   holder.appendChild(node);
   messagesEl.appendChild(holder);
   holder.querySelector(".suggestion-chips").addEventListener("click", (e) => {
-    if (e.target.tagName === "BUTTON") send(e.target.textContent);
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const text = btn.querySelector(".chip-text")?.textContent || btn.textContent;
+    send(text.trim());
   });
 }
 function hideSuggestions() {
-  const h = document.getElementById("suggestionsHolder");
-  if (h) h.remove();
+  const s = document.getElementById("suggestionsHolder");
+  if (s) s.remove();
+  const w = document.getElementById("welcomeHolder");
+  if (w) w.remove();
 }
 
 function showTyping() {
@@ -204,7 +211,7 @@ function renderMessages() {
   messagesEl.innerHTML = "";
   const chat = currentChat();
   if (!chat || chat.messages.length === 0) {
-    addMessage("bot", WELCOME_MD);
+    showWelcome();
     showSuggestions();
     return;
   }
